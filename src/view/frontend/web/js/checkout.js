@@ -201,6 +201,11 @@ define([
 
         fetchShippingRates: function() {
             var address = quote.shippingAddress();
+
+            if (quote.isVirtual() || !address) {
+                return;
+            }
+
             var type = address.getType();
             var rateProcessors = [];
 
